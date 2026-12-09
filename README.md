@@ -1,75 +1,78 @@
-🚗 Tayara Vehicle Scraper
-Solution complète pour extraire et structurer les annonces de véhicules depuis Tayara.tn, en offrant deux méthodes complémentaires :
-1️⃣ Workflow automatisé n8n
-2️⃣ Script Python autonome
+# 🚗 Tayara Vehicle Scraper
 
-✨ Fonctionnalités générales
+![n8n](https://img.shields.io/badge/n8n-workflow-EA4B71?logo=n8n&logoColor=white)
+![Mistral](https://img.shields.io/badge/LLM-Mistral-FF7000)
+![Python](https://img.shields.io/badge/Python-requests%20%2B%20BeautifulSoup-3776AB?logo=python&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
-Scraping multi-pages : 1 à 30+ pages, avec reprise automatique en cas d’erreurs
+> **EN:** Scrapes car listings from Tayara.tn and turns them into a clean table (brand, model, year, price,
+> fuel, gearbox, location). Two versions: an **n8n workflow** where a Mistral agent extracts the fields
+> into a structured schema and writes a Google Sheet, and a **Python script** (requests + BeautifulSoup) that writes a CSV.
 
-Nettoyage intelligent des champs clés (marque, modèle, année, prix, carburant, boîte, localisation, etc.)
+Solution complète pour extraire et structurer les annonces de véhicules depuis Tayara.tn, avec deux méthodes complémentaires.
 
-Export CSV prêt à l’analyse (Excel/Google Sheets)
+## 🔀 Workflow n8n
 
-Délais intelligents et retry automatique pour protéger le serveur
+```mermaid
+flowchart LR
+    A[Message de chat<br/>nombre de pages] --> B[Code JS<br/>liste des URLs]
+    B --> C[HTTP Request<br/>via Jina.ai]
+    C --> D[Code JS<br/>découpage des annonces]
+    D --> E[Agent IA Mistral<br/>+ parseur structuré]
+    E --> F[(Google Sheets)]
+```
 
-🛠️ Méthodes disponibles
-1️⃣ Workflow n8n
+- Automatisation totale, sans code, exécutions planifiables
+- Boucles et pauses entre les requêtes, reprise automatique en cas d'erreur
+- L'agent Mistral renvoie chaque annonce dans un schéma fixe (parseur de sortie structuré)
 
-Automatisation totale grâce à n8n
+## 🐍 Script Python
 
-Boucles, pauses intelligentes, API Jina.ai pour le scraping
+- `requests` + `BeautifulSoup`, export CSV prêt pour Excel / Google Sheets
+- Pour les développeurs qui préfèrent le code : filtres, autre format d'export, intégration dans un pipeline data
+- Convient à une exécution ponctuelle
 
-Traitement des données avec un agent IA (Mistral)
+## ✨ Fonctionnalités
 
-Idéal pour un usage sans code et exécutions planifiées
+- Scraping multi-pages : de 1 à 30+ pages
+- Nettoyage des champs clés : marque, modèle, année, prix, carburant, boîte, localisation…
+- Délais entre requêtes et retry automatique pour ménager le serveur
 
-2️⃣ Script Python
+## 📁 Contenu
 
-Méthode alternative pour les développeurs préférant le code
+| Fichier | Rôle |
+|---|---|
+| `My workflow.json` | Workflow n8n à importer |
+| `webScraping.ipynb` | Version Python (requests + BeautifulSoup → CSV) |
 
-Basée sur requests et BeautifulSoup
+## 🚀 Installation rapide
 
-Personnalisable pour ajouter des filtres, changer de format d’export ou intégrer à d’autres projets
+**n8n :** importer `My workflow.json`, configurer les identifiants Jina.ai, Mistral et Google Sheets, indiquer le nombre de pages dans le chat et lancer.
 
-Convient à une exécution ponctuelle ou intégrée dans un pipeline data
+**Python :**
 
-📋 Prérequis
+```bash
+pip install requests beautifulsoup4
+jupyter notebook webScraping.ipynb
+```
 
-n8n : instance active + credentials Jina.ai + modèle Mistral configuré
+## 📈 Performances observées
 
-Python : environnement Python 3, bibliothèques requests, beautifulsoup4, csv installées
+- ~20 pages traitées en 2–3 minutes
+- Taux de réussite > 95 %
 
-🚀 Installation rapide
+## 🎯 Cas d'usage
 
-Option n8n : importer le workflow, configurer les clés API, définir le nombre de pages et lancer.
+- Analyse du marché automobile tunisien
+- Veille concurrentielle (prix et disponibilité)
+- Études statistiques du parc automobile
+- Base de données pour revendeurs
+- Recherche académique en mobilité urbaine
 
-Option Python : exécuter le script sur votre machine ou serveur après installation des dépendances.
+## ⚠️ Usage responsable
 
-📈 Performances
+Scraping de données strictement publiques, avec des délais entre les requêtes. Respecter les conditions d'utilisation de Tayara.tn.
 
-~20 pages traitées en 2–3 minutes
+## 📝 Licence
 
-Taux de réussite >95 %
-
-Données structurées et valides à 100 %
-
-🎯 Cas d’usage
-
-Analyse du marché automobile tunisien
-
-Veille concurrentielle (prix et disponibilité)
-
-Études statistiques du parc automobile
-
-Base de données pour revendeurs
-
-Recherche académique en mobilité urbaine
-
-⚠️ Respect des conditions d’utilisation
-
-Scraping éthique et respectueux des serveurs
-
-Délais appropriés entre requêtes
-
-Données strictement publiques
+MIT, voir [`LICENSE`](LICENSE).
